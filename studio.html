@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="DTF press studio: temperature, dwell, peel and finish-press calculator with a phase timer.">
+  <title>Studio — Press Playbook</title>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('dtf.theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.dataset.theme = savedTheme;
+    } catch (e) {}
+  </script>
+</head>
+<body data-page="studio">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 4v4h4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 17H3z"/><path d="M12 9v5M12 17.2v.1"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-thermo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/><path d="M12 11v6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Press Playbook home">
+        <span class="brand-mark" aria-hidden="true">DTF</span>
+        <span class="brand-name">Press<span>Playbook</span></span>
+      </a>
+      <nav class="nav" id="primaryNav" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html">Picker</a>
+        <a class="nav-link is-current" href="studio.html" aria-current="page">Studio</a>
+        <a class="nav-link" href="chart.html">Specs</a>
+        <a class="nav-link" href="peel.html">Peel</a>
+        <a class="nav-link" href="rules.html">Rules</a>
+        <a class="nav-link" href="faq.html">FAQ</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Switch theme" title="Switch theme">
+          <svg class="icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+        <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
+          <svg class="burger-open" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="burger-close" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-scrim" id="navScrim" aria-hidden="true"></div>
+
+  <main id="main">
+    <section class="section studio-page" id="top">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-copy">
+            <p class="eyebrow">02 / Studio</p>
+            <h2>Dial it in. Hit start.</h2>
+            <p class="selected-line">Editing: <a id="studioFabricLink" href="index.html">100% Cotton</a> · <a href="index.html">change fabric</a></p>
+          </div>
+        </div>
+
+        <div class="studio-layout">
+          <form class="controls card" id="controls" novalidate>
+            <div class="control-block">
+              <div class="control-head">
+                <label for="fabricSelect">Fabric</label>
+                <span class="hint">Switch without leaving</span>
+              </div>
+              <div class="select-wrap">
+                <select id="fabricSelect"></select>
+                <svg aria-hidden="true"><use href="#i-chevron"/></svg>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <div class="control-head">
+                <label for="tempRange">Temperature</label>
+                <button class="unit-btn" id="unitToggle" type="button" aria-label="Switch units">°F</button>
+              </div>
+              <div class="range-row">
+                <input id="tempRange" type="range" min="240" max="330" step="5" value="315">
+                <output id="tempOut" for="tempRange">315°F</output>
+              </div>
+              <div class="chip-row chip-row--tight" id="tempPresets" role="group" aria-label="Temperature presets"></div>
+            </div>
+
+            <div class="control-block">
+              <div class="control-head">
+                <label for="timeInput">Press time</label>
+                <span class="hint">seconds</span>
+              </div>
+              <div class="stepper">
+                <button class="step-btn" type="button" data-step="-1" aria-label="Decrease press time">−</button>
+                <input id="timeInput" type="number" min="5" max="30" step="1" inputmode="numeric" value="13">
+                <button class="step-btn" type="button" data-step="1" aria-label="Increase press time">+</button>
+              </div>
+              <div class="chip-row chip-row--tight" id="timePresets" role="group" aria-label="Time presets"></div>
+            </div>
+
+            <div class="control-block" id="preBlock">
+              <div class="control-head">
+                <span class="label">Pre-press</span>
+                <button class="switch-btn" id="prePressToggle" type="button" aria-pressed="true">On · 3s</button>
+              </div>
+              <div class="chip-row chip-row--tight" id="prePressTimes" role="group" aria-label="Pre-press duration">
+                <button class="chip chip--sm" type="button" data-pre-sec="3">3 sec</button>
+                <button class="chip chip--sm" type="button" data-pre-sec="5">5 sec</button>
+              </div>
+            </div>
+
+            <div class="control-block" id="peelBlock">
+              <div class="control-head">
+                <span class="label">Peel</span>
+                <span class="hint" id="peelHint">Recommended</span>
+              </div>
+              <div class="segmented" id="peelSegmented" role="group" aria-label="Peel type">
+                <button type="button" data-peel="hot" aria-pressed="false">Hot <small>5s</small></button>
+                <button type="button" data-peel="warm" aria-pressed="false">Warm <small>20s</small></button>
+                <button type="button" data-peel="cold" aria-pressed="false">Cold <small>75s</small></button>
+              </div>
+            </div>
+
+            <div class="control-block" id="finishBlock">
+              <div class="control-head">
+                <span class="label">Finish press</span>
+                <button class="switch-btn" id="finishToggle" type="button" aria-pressed="true">On · 10s</button>
+              </div>
+              <div class="chip-row chip-row--tight" id="finishTimes" role="group" aria-label="Finish press duration">
+                <button class="chip chip--sm" type="button" data-finish-sec="5">5 sec</button>
+                <button class="chip chip--sm" type="button" data-finish-sec="8">8 sec</button>
+                <button class="chip chip--sm" type="button" data-finish-sec="10">10 sec</button>
+                <button class="chip chip--sm" type="button" data-finish-sec="12">12 sec</button>
+              </div>
+            </div>
+
+            <div class="control-block control-block--wide">
+              <div class="checks">
+                <label class="check"><input type="checkbox" id="soundToggle" checked><span>Beep on phase end</span></label>
+                <label class="check"><input type="checkbox" id="autoNextToggle" checked><span>Auto-select next phase</span></label>
+              </div>
+            </div>
+
+            <div class="control-block control-block--wide">
+              <div class="control-head"><span class="label">Quick preset</span></div>
+              <div class="chip-row chip-row--tight">
+                <button class="chip chip--sm cure-chip" id="cureChip" type="button">Powder cure · 300–325°F · 60–90 sec</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="studio-output">
+            <div class="status-banner" id="statusBanner" role="status" aria-live="polite"></div>
+            <div class="run-sheet card" id="runSheet"></div>
+
+            <div class="timer-card card" id="timerCard">
+              <div class="timer-top">
+                <span class="phase-label" id="phaseLabel">Press</span>
+                <span class="phase-count" id="phaseCount">1 / 4</span>
+              </div>
+              <div class="timer-ring" id="timerRing">
+                <div class="timer-inner">
+                  <span id="timeDisplay">13</span>
+                  <small>seconds</small>
+                </div>
+              </div>
+              <div class="phase-track" id="phaseTrack" role="group" aria-label="Jump to phase"></div>
+              <p class="timer-status" id="timerStatus" aria-live="polite">Ready. Start when the platen is at temperature.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="action-dock" id="actionDock"><div class="container dock-inner" id="dockInner"></div></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Press Playbook</strong>
+        <p>Press Playbook · DTF press system. Local-only preferences. No accounts, no sign-in, nothing sent anywhere.</p>
+      </div>
+      <div class="footer-actions">
+        <a class="btn btn--quiet" href="index.html">Back to picker</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
